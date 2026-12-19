@@ -186,7 +186,7 @@ Keep me signed in on this computer
        localStorage.removeItem("mve_session"); sessionStorage.removeItem("mve_session");
 */
 (function () {
-  var EDITOR_URL = ""; // <-- paste the link to your editing page between the quotes
+  var EDITOR_URL = "https://maheswari123456789101112-spec.github.io/Video-editor/editor.html"; // <-- paste the link to your editing page between the quotes
 
   var ACCOUNTS_KEY = "mve_accounts";
   var SESSION_KEY = "mve_session";
@@ -269,7 +269,16 @@ Keep me signed in on this computer
   }
   function openEditor() {
     if (!EDITOR_URL) return false;
-    window.location.assign(EDITOR_URL);
+    var url = EDITOR_URL;
+    try {
+      // Hand over name and email only (never the password) so the editor knows who you are.
+      var email = getSession(), acc = readAccounts()[email];
+      if (email && acc) {
+        var json = JSON.stringify({ email: email, name: acc.name || "" });
+        url += "#u=" + encodeURIComponent(btoa(unescape(encodeURIComponent(json))));
+      }
+    } catch (err) {}
+    window.location.assign(url);
     return true;
   }
   function showDone(email, name) {
